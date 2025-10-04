@@ -7,6 +7,14 @@ const port = 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Error handling middleware for JSON parsing
+app.use((err, req, res, next) => {
+    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+        return res.status(400).json({ error: 'Invalid JSON format' });
+    }
+    next();
+});
+
 // Load initial tasks from task.json
 let tasks = [];
 try {
@@ -175,6 +183,11 @@ app.delete('/tasks/:id', (req, res) => {
     
     const deletedTask = tasks.splice(taskIndex, 1)[0];
     res.json(deletedTask);
+});
+
+// 404 handler for undefined routes
+app.use('*', (req, res) => {
+    res.status(404).json({ error: 'Route not found' });
 });
 
 app.listen(port, (err) => {

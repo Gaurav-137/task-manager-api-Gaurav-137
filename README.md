@@ -1,5 +1,29 @@
 # Task Manager API
 
+A simple REST API for managing tasks built with Node.js and Express. This project was created as part of the backend engineering launchpad assignment.
+
+## What it does
+
+This API lets you create, read, update, and delete tasks. Each task has a title, description, completion status, and priority level. You can also filter tasks by completion status and priority.
+
+## Getting started
+
+### Prerequisites
+- Node.js (version 18 or higher)
+- npm
+
+### Installation
+
+1. Clone this repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the server:
+   ```bash
+   node app.js
+   ```
+
 The server will start on port 3000. You should see "Server is listening on 3000" in your terminal.
 
 ## API Endpoints
@@ -103,7 +127,43 @@ node test-endpoints.js
 ```
 
 ### Option 2: Using curl commands
-Check out `curl-tests.md` for a complete list of curl commands to test all endpoints.
+Here are some essential curl commands to test the API:
+
+```bash
+# Get all tasks
+curl -X GET http://localhost:3000/tasks
+
+# Get a specific task
+curl -X GET http://localhost:3000/tasks/1
+
+# Create a new task
+curl -X POST http://localhost:3000/tasks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "New Task",
+    "description": "This is a new task",
+    "completed": false,
+    "priority": "high"
+  }'
+
+# Update a task
+curl -X PUT http://localhost:3000/tasks/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Updated Task",
+    "completed": true,
+    "priority": "medium"
+  }'
+
+# Delete a task
+curl -X DELETE http://localhost:3000/tasks/1
+
+# Get tasks by completion status
+curl -X GET "http://localhost:3000/tasks?completed=true"
+
+# Get tasks by priority
+curl -X GET http://localhost:3000/tasks/priority/high"
+```
 
 ### Option 3: Using Postman
 Import the following endpoints into Postman:
